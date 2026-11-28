@@ -1,3 +1,5 @@
+# This is just a demo config to test the pipeline quickly. Check Examples for more details.
+
 run:
   name: lower_mantle_eos_v1
   user_goal: |

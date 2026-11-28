@@ -1,7 +1,3 @@
-# Example domain config: lower-mantle static EOS (V0, K0, K0').
-# Schemas/prompts: schemas/example/, prompts/example/
-# Run: litcurate run-stage query_generation --config configs/examples/minerals_eos.yaml
-
 run:
   name: lower_mantle_static_eos_v2
   user_goal: |
@@ -45,8 +41,8 @@ search:
     relevance_weight: 1.0
     citation_weight: 0.1
   openalex:
-    max_results_per_query: 20
-    per_page: 20
+    max_results_per_query: 50
+    per_page: 50
     year_slices:
       - year_min: 1990
         year_max: 1992
@@ -71,7 +67,7 @@ search:
       - year_min: 2020
         year_max: 2022
       - year_min: 2023
-        year_max: 2026
+        year_max: 2025
     request_delay_seconds: 1.0
 
 abstract_filter:
@@ -171,12 +167,12 @@ extraction:
   schemas:
     - name: eos_reported
       format: declarative_yaml
-      path: schemas/example/record.yaml
-      prompt: prompts/example/prompt.md
+      path: schemas/minerals/eos_reported.yaml
+      prompt: prompts/minerals/eos_reported_static_lm.md
       version: "2.1"
       empty_list_field: eos_entries
     - name: source
-      path: schemas/example/source.json
+      path: schemas/minerals/source.json
       fill_from: papers_meta
       skip_when_prior_empty: eos_reported
 
